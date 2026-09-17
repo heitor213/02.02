@@ -158,12 +158,12 @@ pytest notification_service -v
 | `Лексема "&&" не является допустимым разделителем` | `&&` не поддерживается в PowerShell 5.1 | Выполняй команды по одной или используй `;` |
 | `Could not import module "main"` | `main.py` не в текущей папке | Укажи полный путь через точки: `task_service.task_service.main:app` |
 | `No module named 'models'` / `'storage'` | Плоские импорты при вложенной структуре | Задай `PYTHONPATH` с обеими папками |
+| `No module named 'notification_service'` | Запуск из папки сервиса, а не из корня | Запускай uvicorn **из корня** `02.02` |
+| `pytest` собирает `0 items` | Запуск из папки сервиса | Запускай pytest из корня `02.02` |
+| `ModuleNotFoundError` в тестах | Импорт `from main import app` не находит модуль | Добавь `conftest.py` (см. выше) |
 
 Выполнили работу студенты группы 3-1П11
 Майоров В.Д.
 Сизов Д.С.
 Богданов И.И.
 Русских Л.А.
-| `No module named 'notification_service'` | Запуск из папки сервиса, а не из корня | Запускай uvicorn **из корня** `02.02` |
-| `pytest` собирает `0 items` | Запуск из папки сервиса | Запускай pytest из корня `02.02` |
-| `ModuleNotFoundError` в тестах | Импорт `from main import app` не находит модуль | Добавь `conftest.py` (см. выше) |
