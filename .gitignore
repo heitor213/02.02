@@ -1,0 +1,44 @@
+﻿# === Виртуальное окружение ===
+.venv/
+venv/
+env/
+ENV/
+
+# === Кэш Python ===
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# === Кэш pytest ===
+.pytest_cache/
+.cache/
+.coverage
+htmlcov/
+
+# === Логи ===
+*.log
+notifications.log
+logs/
+
+# === IDE ===
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# === ОС ===
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# === Секреты ===
+.env
+.env.local
+*.env
+secrets.json
+
+# === Дистрибутивы ===
+build/
+dist/
+*.egg-info/
