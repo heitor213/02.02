@@ -1,22 +1,22 @@
 from typing import Dict, List
 from uuid import UUID
 
-from models import Task
+from models import Review
 
 
 class InMemoryStorage:
     def __init__(self) -> None:
-        self._tasks: Dict[UUID, Task] = {}
+        self._reviews: Dict[UUID, Review] = {}
 
-    def add(self, task: Task) -> Task:
-        self._tasks[task.id] = task
-        return task
+    def add(self, review: Review) -> Review:
+        self._reviews[review.id] = review
+        return review
 
-    def list(self) -> List[Task]:
-        return list(self._tasks.values())
+    def list(self) -> List[Review]:
+        return list(self._reviews.values())
 
     def clear(self) -> None:
-        self._tasks.clear()
+        self._reviews.clear()
 
 
 storage = InMemoryStorage()

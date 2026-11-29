@@ -1,17 +1,14 @@
 from datetime import datetime
-from typing import Optional
-
 from pydantic import BaseModel
 
-
-class TaskPayload(BaseModel):
+class ReviewPayload(BaseModel):
     id: str
-    title: str
-    description: Optional[str] = None
-    status: str
+    user_id: int
+    item_id: int
+    rating: int
+    text: str
     created_at: datetime
-
 
 class WebhookBody(BaseModel):
     event: str
-    payload: TaskPayload
+    payload: ReviewPayload

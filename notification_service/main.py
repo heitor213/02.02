@@ -6,14 +6,15 @@ from models import WebhookBody
 app = FastAPI(title="Notification Service", version="1.0.0")
 
 
-@app.post("/api/webhooks/task_created")
-async def task_created(body: WebhookBody):
+@app.post("/api/webhooks/review_created")
+async def review_created(body: WebhookBody):
     logger.info(
-        "TASK_CREATED | id=%s | title=%r | status=%s | created_at=%s",
+        "REVIEW_CREATED | id=%s | user=%s | item=%s | rating=%s | text=%r",
         body.payload.id,
-        body.payload.title,
-        body.payload.status,
-        body.payload.created_at.isoformat(),
+        body.payload.user_id,
+        body.payload.item_id,
+        body.payload.rating,
+        body.payload.text,
     )
     return {"status": "received"}
 

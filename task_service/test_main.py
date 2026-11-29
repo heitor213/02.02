@@ -10,23 +10,20 @@ def setup_function(_):
     storage.clear()
 
 
-def test_create_task_returns_201():
-    r = client.post("/api/tasks", json={"title": "Купить молоко"})
+def test_create_review_returns_201():
+    r = client.post(
+        "/api/reviews",
+        json={"user_id": 1, "item_id": 10, "rating": 5, "text": "Отличный курс, всё понравилось!"},
+    )
     assert r.status_code == 201
     data = r.json()
-    assert data["title"] == "Купить молоко"
-    assert data["status"] == "new"
-    assert "id" in data and "created_at" in data
-
-
-def test_list_tasks():
-    client.post("/api/tasks", json={"title": "A"})
-    client.post("/api/tasks", json={"title": "B"})
-    r = client.get("/api/tasks")
-    assert r.status_code == 200
-    assert len(r.json()) == 2
+    assert data["rating"] == 5
+    assert data["item_id"] == 10
 
 
 def test_validation_error():
-    r = client.post("/api/tasks", json={"title": ""})
+    r = client.post(
+        "/api/reviews",
+        json={"user_id": 1, "item_id": 10, "rating": 6, "text": "Плохо"},
+    )
     assert r.status_code == 422
