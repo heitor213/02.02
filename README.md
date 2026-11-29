@@ -1,15 +1,14 @@
-# Smart Task Planner
+# Модуль отзывов и рейтингов (Review & Rating Module)
 
-Прототип сервиса «Умный планировщик задач» — два микросервиса,
-взаимодействующих через HTTP-вебхук.
+Прототип модуля отзывов и рейтингов для интернет-магазина или образовательной платформы — два микросервиса, взаимодействующих через HTTP-вебхук.
 
 ## Состав
-- **Task Service** (порт 8000) — CRUD задач.
-- **Notification Service** (порт 8001) — приём событий и логирование.
+- **Review Service** (порт 8000) — CRUD отзывов и валидация оценок.
+- **Notification Service** (порт 8001) — приём событий о новых отзывах и логирование.
 
 ## Требования
 - Windows 10/11
-- Python 3.11+
+- Python 3.11+ (рекомендуется 3.12)
 - PowerShell 5.1 или новее
 
 > **Важно:** `task_service` имеет **вложенную** структуру (`task_service\task_service\main.py`),
@@ -18,7 +17,7 @@
 
 ## Установка
 
-Открой PowerShell в корне проекта (`C:\Users\инет\Desktop\02.02`):
+Открой PowerShell в корне проекта (`C:\Users\lolke\Desktop\02.02`):
 
 ```powershell
 # 1. Создать виртуальное окружение
@@ -156,8 +155,10 @@ pytest notification_service -v
 |---|---|---|
 | `source : Имя "source" не распознано` | Команда для bash, а у тебя PowerShell | Используй `.\.venv\Scripts\Activate.ps1` |
 | `Лексема "&&" не является допустимым разделителем` | `&&` не поддерживается в PowerShell 5.1 | Выполняй команды по одной или используй `;` |
-| `Could not import module "main"` | `main.py` не в текущей
+| `Could not import module "main"` | `main.py` не в
 
+
+текущей
 
 папке | Укажи полный путь через точки: `task_service.task_service.main:app` |
 | `No module named 'models'` / `'storage'` | Плоские импорты при вложенной структуре | Задай `PYTHONPATH` с обеими папками |
